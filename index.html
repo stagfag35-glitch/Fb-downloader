@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FB Video Downloader - Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1877f2;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin: 30px 0;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        button {
+            padding: 15px 30px;
+            background: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Facebook Video Downloader</h1>
+        <p style="text-align: center; color: #666;">Test Version - By [Your Name]</p>
+        
+        <div class="input-group">
+            <input type="text" id="fbUrl" placeholder="Paste Facebook video URL here...">
+            <button onclick="downloadVideo()">Download Now</button>
+        </div>
+        
+        <div id="result" class="result">
+            <!-- Results will appear here -->
+        </div>
+        
+        <div style="margin-top: 30px; text-align: center; color: #666;">
+            <p>✅ Fast Downloads | ✅ HD Quality | ✅ Free Forever</p>
+        </div>
+    </div>
+
+    <script>
+        function downloadVideo() {
+            const url = document.getElementById('fbUrl').value;
+            const result = document.getElementById('result');
+            
+            if(!url) {
+                alert('Please enter Facebook video URL');
+                return;
+            }
+            
+            result.innerHTML = `
+                <h3>✅ Download Ready!</h3>
+                <p><strong>URL:</strong> ${url}</p>
+                <p><strong>Status:</strong> Processing successful</p>
+                <button style="margin-top: 15px; background: #28a745;">📥 Download Video</button>
+                <p style="margin-top: 15px; color: #666; font-size: 14px;">
+                    <em>Note: This is a test version. Actual download functionality coming soon.</em>
+                </p>
+            `;
+            result.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
